@@ -353,16 +353,16 @@
         <details>
           <summary><span class="story-q">fastlane과 GitHub Actions로 만든 배포 자동화</span><span class="story-r">출시 후 운영 버전을 30개 넘게 배포했고, 최근 6개월은 평균 7~8일마다 스토어에 업데이트했습니다.</span></summary>
           <dl>
-            <div><dt>배포</dt><dd>GitHub 릴리스를 발행하면 iOS와 Android를 함께 빌드하고 서명해 TestFlight와 Play 내부 테스트에 올립니다. 한쪽만 실패하면 그 플랫폼만 다시 배포할 수 있습니다.</dd></div>
+            <div><dt>배포</dt><dd>GitHub 릴리스를 발행하면 iOS와 Android를 함께 빌드하고 서명해 TestFlight와 Play 내부 테스트에 올립니다.</dd></div>
             <div><dt>검증</dt><dd>PR마다 정적 분석과 테스트 파일 239개를 CI에서 실행합니다. 결제, 로그인처럼 깨지면 매출에 바로 영향을 주는 흐름은 회귀 테스트로 고정해 머지 전에 막습니다.</dd></div>
           </dl>
         </details>
         <details>
-          <summary><span class="story-q">앱이 꺼져 있어도 전화처럼 울리는 체크인 콜</span><span class="story-r">iOS는 CallKit과 PushKit(Swift), Android는 전체 화면 알림(Kotlin)으로 구현해 배포했습니다.</span></summary>
+          <summary><span class="story-q">앱이 꺼져 있어도 전화처럼 울리는 체크인 콜</span><span class="story-r">iOS는 CallKit과 PushKit(Swift), Android는 Full-Screen Intent(Kotlin)로 구현해 배포했습니다.</span></summary>
           <dl>
             <div><dt>기능</dt><dd>앱이 전화를 걸어 하루 상태를 묻고, 답을 기록으로 남기는 기능입니다.</dd></div>
             <div><dt>iOS</dt><dd>VoIP 푸시를 받으면 반드시 시스템에 통화를 알려야 해서, 이미 만료된 통화도 먼저 알린 뒤 바로 끝냅니다. 사용자가 받으면 시스템 통화를 끝내고 앱의 통화 화면으로 넘깁니다.</dd></div>
-            <div><dt>Android</dt><dd>잠금 화면 위에 수신 화면을 가득 띄우고, 다 그려질 때까지 뒤의 앱이 보이지 않게 가립니다.</dd></div>
+            <div><dt>Android</dt><dd>Full-Screen Intent(FSI)로 잠금 화면 위에 수신 화면을 띄우고, 다 그려질 때까지 뒤의 앱이 보이지 않게 가립니다.</dd></div>
             <div><dt>앱 시작</dt><dd>iOS에서 앱이 꺼져 있으면 Flutter가 준비되기 전에 통화 이벤트가 먼저 옵니다. 네이티브에서 모아 두었다가 준비되면 전달해, 받기와 거절을 놓치지 않게 했습니다.</dd></div>
           </dl>
         </details>
